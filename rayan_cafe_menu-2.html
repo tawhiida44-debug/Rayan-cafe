@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayan Cafe — Order Now</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5A623;
+    --dark: #1a1a1a;
+    --card: #242424;
+    --card2: #2d2d2d;
+    --green: #39FF14;
+    --text: #e8e8e8;
+    --muted: #888;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: #111;
+    border-bottom: 3px solid var(--gold);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    color: var(--green);
+    letter-spacing: 3px;
+  }
+  .logo span { color: var(--gold); }
+  .cart-btn {
+    background: var(--gold);
+    color: #111;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .cart-btn:hover { transform: scale(1.05); background: #ffc14d; }
+  .cart-count {
+    background: #111;
+    color: var(--gold);
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 900;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #111 60%, #1e1a00 100%);
+    text-align: center;
+    padding: 52px 20px 36px;
+    border-bottom: 2px solid #333;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: white;
+    letter-spacing: 6px;
+    line-height: 1;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--muted); margin-top: 10px; font-size: 1rem; }
+  .tagline {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--gold);
+    color: #111;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 6px 18px;
+    border-radius: 30px;
+    letter-spacing: 1px;
+  }
+  .hours { color: var(--green); font-size: 0.85rem; margin-top: 10px; font-weight: 700; }
+
+  /* TABS / CATEGORIES */
+  .tabs-wrap {
+    overflow-x: auto;
+    background: #111;
+    border-bottom: 2px solid #2a2a2a;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 10px 0;
+    min-width: max-content;
+  }
+  .tab {
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 2px solid #333;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab:hover { border-color: var(--gold); color: var(--gold); }
+  .tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #111;
+  }
+
+  /* MAIN LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 0;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .order-panel { display: none; }
+  }
+
+  /* MENU SECTIONS */
+  .menu-area { padding-right: 28px; }
+  @media (max-width: 900px) { .menu-area { padding-right: 0; } }
+
+  .section { margin-bottom: 44px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    color: white;
+    letter-spacing: 2px;
+  }
+  .section-badge {
+    background: var(--gold);
+    color: #111;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .section-badge.green { background: var(--green); }
+  .section-badge.red { background: #e74c3c; color: white; }
+
+  /* ITEM CARDS */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .item-card {
+    background: var(--card);
+    border: 1.5px solid #333;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .item-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .item-name {
+    font-weight: 800;
+    font-size: 0.97rem;
+    color: white;
+    line-height: 1.3;
+  }
+  .item-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .item-price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.35rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .item-price span { font-size: 0.85rem; color: var(--muted); font-family: 'Nunito', sans-serif; }
+  .add-btn {
+    background: var(--gold);
+    color: #111;
+    border: none;
+    border-radius: 50%;
+    width: 34px; height: 34px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s, background 0.15s;
+    flex-shrink: 0;
+  }
+  .add-btn:hover { transform: scale(1.15); background: #ffc14d; }
+
+  /* COMBO CARDS (with sides) */
+  .combo-card {
+    background: var(--card);
+    border: 1.5px solid #333;
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: border-color 0.2s;
+    margin-bottom: 12px;
+  }
+  .combo-card:hover { border-color: var(--gold); }
+  .combo-name {
+    font-weight: 800;
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .sides-label {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .sides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+  }
+  .side-option {
+    background: var(--card2);
+    border: 1.5px solid #3a3a3a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .side-option:hover { border-color: var(--gold); background: #333; }
+  .side-option.selected { border-color: var(--gold); background: #3a2e00; }
+  .side-name { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+  .side-price { font-size: 0.82rem; color: var(--gold); font-weight: 800; }
+  .combo-add-btn {
+    margin-top: 14px;
+    background: var(--gold);
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .combo-add-btn:hover { background: #ffc14d; transform: scale(1.02); }
+  .combo-add-btn:disabled { background: #444; color: #666; cursor: not-allowed; transform: none; }
+
+  /* ORDER PANEL */
+  .order-panel {
+    background: #111;
+    border: 2px solid #2a2a2a;
+    border-radius: 18px;
+    padding: 24px;
+    position: sticky;
+    top: 90px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) #222;
+  }
+  .order-panel h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: white;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .order-panel h2 .dot {
+    width: 10px; height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .empty-cart {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 0;
+    font-size: 0.9rem;
+  }
+  .empty-cart .icon { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+  .order-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #2a2a2a;
+    animation: slideIn 0.2s ease;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateX(10px)} to{opacity:1;transform:translateX(0)} }
+  .order-item-name { flex: 1; font-size: 0.88rem; font-weight: 700; color: white; line-height: 1.3; }
+  .order-item-note { font-size: 0.75rem; color: var(--gold); font-weight: 600; }
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .qty-btn {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: var(--text);
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: var(--gold); color: #111; }
+  .qty-num { font-weight: 800; font-size: 0.9rem; min-width: 20px; text-align: center; }
+  .order-item-price { font-weight: 800; color: var(--gold); font-size: 0.9rem; min-width: 48px; text-align: right; }
+  .remove-btn {
+    background: none; border: none;
+    color: #555; cursor: pointer; font-size: 1rem;
+    padding: 2px;
+    transition: color 0.15s;
+  }
+  .remove-btn:hover { color: #e74c3c; }
+
+  .order-total {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 2px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .total-label { font-weight: 700; color: var(--muted); font-size: 0.9rem; }
+  .total-amount { font-family: 'Bebas Neue', cursive; font-size: 1.8rem; color: var(--gold); }
+
+  .checkout-btn {
+    margin-top: 16px;
+    width: 100%;
+    background: var(--gold);
+    color: #111;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .checkout-btn:hover { background: #ffc14d; transform: scale(1.01); }
+  .checkout-btn:disabled { background: #333; color: #555; cursor: not-allowed; transform: none; }
+
+  .whatsapp-btn {
+    margin-top: 10px;
+    width: 100%;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s;
+  }
+  .whatsapp-btn:hover { background: #1da851; }
+  .whatsapp-btn:disabled { background: #2a4a30; color: #555; cursor: not-allowed; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: popIn 0.2s ease;
+  }
+  @keyframes popIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+  .modal h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: white;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none; border: none;
+    color: var(--muted); font-size: 1.5rem;
+    cursor: pointer;
+  }
+  .modal-body { position: relative; }
+
+  /* MOBILE CART FLOAT */
+  .mobile-cart {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--gold);
+    color: #111;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 150;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    gap: 8px;
+    align-items: center;
+    transition: transform 0.15s;
+  }
+  @media (max-width: 900px) { .mobile-cart { display: flex; } }
+  .mobile-cart:hover { transform: scale(1.05); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--card);
+    color: white;
+    border: 1.5px solid var(--gold);
+    border-radius: 30px;
+    padding: 10px 24px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 300;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* SPECIAL BADGE */
+  .special-tag {
+    font-size: 0.68rem;
+    background: #e74c3c;
+    color: white;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .halal-tag {
+    font-size: 0.68rem;
+    background: #27ae60;
+    color: white;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* EDIT FIELDS */
+  .edit-field {
+    background: #1a1a1a;
+    border: 1.5px solid #333;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    width: 100%;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+  .edit-field:focus { outline: none; border-color: var(--gold); }
+
+  /* ADMIN EDIT MODE */
+  .edit-mode-toggle {
+    background: none;
+    border: 1.5px solid #333;
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .edit-mode-toggle:hover, .edit-mode-toggle.active { border-color: var(--gold); color: var(--gold); }
+  .edit-mode-toggle.active { background: #2a2000; }
+
+  .item-price-edit {
+    display: none;
+    background: #1a1a1a;
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    color: var(--gold);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 4px 8px;
+    width: 80px;
+  }
+  .item-name-edit {
+    display: none;
+    background: #1a1a1a;
+    border: 1.5px solid #555;
+    border-radius: 6px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  body.edit-mode .item-name { display: none; }
+  body.edit-mode .item-name-edit { display: block; }
+  body.edit-mode .item-price-display { display: none; }
+  body.edit-mode .item-price-edit { display: inline-block; }
+  body.edit-mode .add-btn { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RAYAN <span>CAFE</span></div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button class="edit-mode-toggle" id="editToggle" onclick="toggleEditMode()">✏️ Edit Menu</button>
+    <button class="cart-btn" onclick="openMobileCart()">
+      🛒 My Order <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>THE <span>MENU</span></h1>
+  <p>Fresh food, served daily with love</p>
+  <div class="tagline">Nakwambia, utapenda!</div>
+  <div class="hours">⏰ Open Daily 7:00 AM – 10:00 PM</div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" onclick="scrollToSection('beverages',this)">☕ Beverages</button>
+    <button class="tab" onclick="scrollToSection('juices',this)">🥭 Juices</button>
+    <button class="tab" onclick="scrollToSection('cold',this)">🧊 Cold Drinks</button>
+    <button class="tab" onclick="scrollToSection('snacks',this)">🥙 Snacks</button>
+    <button class="tab" onclick="scrollToSection('light',this)">🍳 Light Foods</button>
+    <button class="tab" onclick="scrollToSection('other',this)">🍟 Other Meals</button>
+    <button class="tab" onclick="scrollToSection('seafood',this)">🐟 Sea Food</button>
+    <button class="tab" onclick="scrollToSection('chicken',this)">🍗 Chicken</button>
+    <button class="tab" onclick="scrollToSection('beef',this)">🥩 Beef</button>
+    <button class="tab" onclick="scrollToSection('veg',this)">🥬 Vegetables</button>
+    <button class="tab" onclick="scrollToSection('weekly',this)">⭐ Weekly Specials</button>
+  </div>
+</div>
+
+<div class="layout">
+<div class="menu-area" id="menuArea">
+
+<!-- BEVERAGES -->
+<div class="section" id="beverages">
+  <div class="section-header">
+    <div class="section-title">☕ Beverages</div>
+  </div>
+  <div class="items-grid" id="beveragesGrid"></div>
+</div>
+
+<!-- JUICES -->
+<div class="section" id="juices">
+  <div class="section-header">
+    <div class="section-title">🥭 Juices</div>
+  </div>
+  <div class="items-grid" id="juicesGrid"></div>
+</div>
+
+<!-- COLD DRINKS -->
+<div class="section" id="cold">
+  <div class="section-header">
+    <div class="section-title">🧊 Cold Drinks</div>
+  </div>
+  <div class="items-grid" id="coldGrid"></div>
+</div>
+
+<!-- SNACKS -->
+<div class="section" id="snacks">
+  <div class="section-header">
+    <div class="section-title">🥙 Snacks</div>
+  </div>
+  <div class="items-grid" id="snacksGrid"></div>
+</div>
+
+<!-- LIGHT FOODS -->
+<div class="section" id="light">
+  <div class="section-header">
+    <div class="section-title">🍳 Light Foods</div>
+    <span class="section-badge">Popular</span>
+  </div>
+  <div class="items-grid" id="lightGrid"></div>
+</div>
+
+<!-- OTHER MEALS -->
+<div class="section" id="other">
+  <div class="section-header">
+    <div class="section-title">🍟 Other Meals</div>
+  </div>
+  <div class="items-grid" id="otherGrid"></div>
+</div>
+
+<!-- SEA FOOD COMBOS -->
+<div class="section" id="seafood">
+  <div class="section-header">
+    <div class="section-title">🐟 Sea Food</div>
+    <span class="section-badge green">Fresh</span>
+  </div>
+  <div id="seafoodGrid"></div>
+</div>
+
+<!-- CHICKEN COMBOS -->
+<div class="section" id="chicken">
+  <div class="section-header">
+    <div class="section-title">🍗 Chicken</div>
+  </div>
+  <div id="chickenGrid"></div>
+</div>
+
+<!-- BEEF COMBOS -->
+<div class="section" id="beef">
+  <div class="section-header">
+    <div class="section-title">🥩 Beef</div>
+  </div>
+  <div id="beefGrid"></div>
+</div>
+
+<!-- VEGETABLES -->
+<div class="section" id="veg">
+  <div class="section-header">
+    <div class="section-title">🥬 Vegetables</div>
+  </div>
+  <div class="items-grid" id="vegGrid"></div>
+</div>
+
+<!-- WEEKLY SPECIALS -->
+<div class="section" id="weekly">
+  <div class="section-header">
+    <div class="section-title">⭐ Weekly Specials</div>
+    <span class="section-badge red">Limited</span>
+  </div>
+  <div id="weeklyGrid"></div>
+</div>
+
+</div><!-- end menu-area -->
+
+<!-- ORDER PANEL (desktop) -->
+<div class="order-panel">
+  <h2><span class="dot"></span> Your Order</h2>
+  <div id="orderList">
+    <div class="empty-cart">
+      <span class="icon">🛒</span>
+      Your order is empty.<br>Add items to get started!
+    </div>
+  </div>
+  <div id="orderSummary" style="display:none">
+    <div class="order-total">
+      <span class="total-label">TOTAL</span>
+      <span class="total-amount" id="totalAmount">KSh 0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Confirm Order</button>
+    <button class="whatsapp-btn" onclick="whatsappOrder()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Send via WhatsApp
+    </button>
+    <button class="checkout-btn" style="margin-top:8px;background:#2a2a2a;color:var(--muted);" onclick="clearCart()">Clear Order</button>
+  </div>
+</div>
+</div><!-- end layout -->
+
+<!-- Mobile Cart FAB -->
+<button class="mobile-cart" onclick="openMobileCart()">
+  🛒 View Order <span class="cart-count" id="cartCountMobile">0</span>
+</button>
+
+<!-- Mobile Cart Modal -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal" style="width:100%;max-width:500px;">
+    <div class="modal-body">
+      <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+      <h3>🛒 Your Order</h3>
+      <div id="mobileOrderList"></div>
+      <div id="mobileOrderSummary" style="display:none;">
+        <div class="order-total">
+          <span class="total-label">TOTAL</span>
+          <span class="total-amount" id="mobileTotalAmount">KSh 0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Confirm Order</button>
+        <button class="whatsapp-btn" onclick="whatsappOrder()">
+          📱 Send via WhatsApp
+        </button>
+        <button class="checkout-btn" style="margin-top:8px;background:#2a2a2a;color:var(--muted);" onclick="clearCart()">Clear Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal" style="text-align:center;">
+    <div class="modal-body">
+      <div style="font-size:3rem;margin-bottom:16px;">✅</div>
+      <h3 style="margin-bottom:10px;">Order Confirmed!</h3>
+      <p style="color:var(--muted);margin-bottom:20px;">Call us to complete your order:<br>
+        <strong style="color:var(--gold);font-size:1.1rem;">0723 939 888 / 0783 282 008</strong>
+      </p>
+      <button class="checkout-btn" onclick="closeModal('confirmModal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const menuData = {
+  beverages: [
+    {id:'b1', name:'Tea', price:50},
+    {id:'b2', name:'Mixed Tea', price:60},
+    {id:'b3', name:'Masala Tea', price:70},
+    {id:'b4', name:'White Coffee', price:70},
+    {id:'b5', name:'Black Coffee / Tea', price:50},
+    {id:'b6', name:'Lemon Tea', price:50},
+  ],
+  juices: [
+    {id:'j1', name:'Mango Juice', price:100},
+    {id:'j2', name:'Ukwaju Juice', price:100},
+    {id:'j3', name:'Passion Juice', price:100},
+    {id:'j4', name:'Mixed Juice', price:100},
+  ],
+  cold: [
+    {id:'c1', name:'Mineral Water 1 Ltr', price:100},
+    {id:'c2', name:'Mineral Water ½ Ltr', price:50},
+    {id:'c3', name:'Soda 300ml', price:50},
+    {id:'c4', name:'Milk Shake (Sharbet)', price:150},
+    {id:'c5', name:'Energy Drink', price:100},
+    {id:'c6', name:'Lemonade', price:50},
+  ],
+  snacks: [
+    {id:'s1', name:'Donuts', price:50},
+    {id:'s2', name:'Kebab', price:50},
+    {id:'s3', name:'Samosa', price:50},
+    {id:'s4', name:'Fried Eggs (2 Eggs)', price:100},
+    {id:'s5', name:'Sausage (Halal)', price:50, tag:'halal'},
+    {id:'s6', name:'Chapati', price:30},
+    {id:'s7', name:'Mahamri', price:20},
+  ],
+  light: [
+    {id:'l1', name:'Fried Eggs Special', price:150},
+    {id:'l2', name:'Sausage Special (Halal)', price:100, tag:'halal'},
+    {id:'l3', name:'Kuku ¼ Special', price:300},
+    {id:'l4', name:'Nduma Special', price:100},
+    {id:'l5', name:'Rolex (Chapati Eggs)', price:130},
+    {id:'l6', name:'Kebab or Samosa Special', price:100},
+  ],
+  other: [
+    {id:'o1', name:'Chips', price:150},
+    {id:'o2', name:'Chips Masala', price:200},
+    {id:'o3', name:'Chips Scramble', price:250},
+    {id:'o4', name:'Pilau', price:200},
+    {id:'o5', name:'Pilau Plus', price:400},
+    {id:'o6', name:'Pilau Special', price:200},
+    {id:'o7', name:'Dondo / Maharagwe', price:130},
+    {id:'o8', name:'Githeri', price:100},
+    {id:'o9', name:'Githeri Mboga', price:150},
+    {id:'o10', name:'Githeri Special', price:250},
+  ],
+  veg: [
+    {id:'v1', name:'Sukuma Wiki / Spinach / Cabbage', price:50},
+    {id:'v2', name:'Managu', price:80},
+  ],
+};
+
+const combos = {
+  seafood: [
+    {id:'sf1', name:'Fish Fry', base: 350, sides:[
+      {name:'Ugali',price:400},{name:'White Rice',price:450},{name:'Pilau',price:500},{name:'Chapati',price:380},{name:'Chips',price:450}
+    ]},
+    {id:'sf2', name:'Fish Stew', base:400, sides:[
+      {name:'Ugali',price:450},{name:'White Rice',price:500},{name:'Pilau',price:550},{name:'Chapati',price:430},{name:'Chips',price:500}
+    ]},
+  ],
+  chicken: [
+    {id:'ch0', name:'Chicken Fry (Plain)', base:250, sides:[]},
+    {id:'ch00', name:'Chicken Stew (Plain)', base:300, sides:[]},
+    {id:'ch1', name:'¼ Chicken Fry + Veg', base:null, sides:[
+      {name:'Ugali',price:300},{name:'White Rice',price:350},{name:'Pilau',price:450},{name:'Chapati',price:280},{name:'Chips',price:400}
+    ]},
+    {id:'ch2', name:'¼ Chicken Stew + Veg', base:null, sides:[
+      {name:'Ugali',price:350},{name:'White Rice',price:380},{name:'Pilau',price:470},{name:'Chapati',price:300},{name:'Chips',price:450}
+    ]},
+  ],
+  beef: [
+    {id:'bf0', name:'Beef Stew Plain', base:200, sides:[]},
+    {id:'bf00', name:'Matumbo Stew (Plain)', base:150, sides:[]},
+    {id:'bf1', name:'Beef Wet / Stew Fry + Veg', base:null, sides:[
+      {name:'Ugali',price:250},{name:'White Rice',price:350},{name:'Pilau',price:400},{name:'Chapati',price:230},{name:'Chips',price:350}
+    ]},
+    {id:'bf2', name:'Liver Wet / Stew + Veg', base:null, sides:[
+      {name:'Ugali',price:350},{name:'White Rice',price:400},{name:'Pilau',price:450},{name:'Chapati',price:320},{name:'Chips',price:450}
+    ]},
+    {id:'bf3', name:'Matumbo Stew + Veg', base:null, sides:[
+      {name:'Ugali',price:200},{name:'White Rice',price:300},{name:'Pilau',price:300},{name:'Chapati',price:180},{name:'Chips',price:250}
+    ]},
+  ],
+};
+
+const weeklySpecials = {
+  friday: [
+    {id:'fr1', name:'Friday Biriani', price:250},
+    {id:'fr2', name:'Beef Biriani', price:450},
+    {id:'fr3', name:'¼ Chicken Biriani', price:500},
+  ],
+  wednesday: [
+    {id:'we1', name:'Matoke Plain', price:150},
+    {id:'we2', name:'Matoke Special', price:200},
+    {id:'we3', name:'Matoke Beef', price:350},
+    {id:'we4', name:'Matoke Liver', price:400},
+  ],
+  weekend: [
+    {id:'wk1', name:'Kuku Choma ¼ Kg Plain', price:300},
+    {id:'wk2', name:'Samaki Choma', price:450},
+    {id:'wk3', name:'Nyama Choma ¼ Kg Plain', price:250},
+  ],
+};
+
+// ── CART ─────────────────────────────────────────────────────────────────────
+let cart = [];
+
+function addToCart(id, name, price, note='') {
+  const existing = cart.find(i => i.id === id && i.note === note);
+  if (existing) existing.qty++;
+  else cart.push({id, name, price, note, qty:1});
+  updateCart();
+  showToast(`Added: ${name}`);
+}
+
+function changeQty(id, note, delta) {
+  const item = cart.find(i => i.id === id && i.note === note);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => !(i.id === id && i.note === note));
+  updateCart();
+}
+
+function removeItem(id, note) {
+  cart = cart.filter(i => !(i.id === id && i.note === note));
+  updateCart();
+}
+
+function clearCart() {
+  cart = [];
+  updateCart();
+  showToast('Order cleared');
+}
+
+function getTotal() {
+  return cart.reduce((t,i) => t + i.price * i.qty, 0);
+}
+
+function updateCart() {
+  const total = getTotal();
+  const count = cart.reduce((t,i)=>t+i.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartCountMobile').textContent = count;
+
+  const renderItems = () => cart.map(item => `
+    <div class="order-item">
+      <div style="flex:1">
+        <div class="order-item-name">${item.name}</div>
+        ${item.note ? `<div class="order-item-note">${item.note}</div>` : ''}
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="changeQty('${item.id}','${item.note}',-1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty('${item.id}','${item.note}',1)">+</button>
+      </div>
+      <div class="order-item-price">KSh ${item.price * item.qty}</div>
+      <button class="remove-btn" onclick="removeItem('${item.id}','${item.note}')">✕</button>
+    </div>
+  `).join('');
+
+  const emptyHtml = `<div class="empty-cart"><span class="icon">🛒</span>Your order is empty.<br>Add items to get started!</div>`;
+
+  document.getElementById('orderList').innerHTML = cart.length ? renderItems() : emptyHtml;
+  document.getElementById('orderSummary').style.display = cart.length ? 'block' : 'none';
+  document.getElementById('totalAmount').textContent = `KSh ${total}`;
+
+  document.getElementById('mobileOrderList').innerHTML = cart.length ? renderItems() : emptyHtml;
+  document.getElementById('mobileOrderSummary').style.display = cart.length ? 'block' : 'none';
+  document.getElementById('mobileTotalAmount').textContent = `KSh ${total}`;
+}
+
+function checkout() {
+  if (!cart.length) return;
+  closeModal('cartModal');
+  openModal('confirmModal');
+}
+
+function whatsappOrder() {
+  if (!cart.length) return;
+  const lines = cart.map(i => `• ${i.name}${i.note ? ' ('+i.note+')' : ''} x${i.qty} = KSh ${i.price*i.qty}`);
+  const msg = `Hello Rayan Cafe! I'd like to place an order:\n\n${lines.join('\n')}\n\nTOTAL: KSh ${getTotal()}\n\nNakwambia, utapenda! 🍽️`;
+  window.open(`https://wa.me/254720942451?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function renderSimpleGrid(containerId, items) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = items.map(item => `
+    <div class="item-card" onclick="if(!document.body.classList.contains('edit-mode'))addToCart('${item.id}','${item.name}',${item.price})">
+      <div>
+        <span class="item-name" id="name_${item.id}">${item.name}</span>
+        ${item.tag==='halal'?'<span class="halal-tag">HALAL</span>':''}
+        <input class="item-name-edit" id="nedit_${item.id}" value="${item.name}" onchange="updateItemName('${item.id}',this.value)">
+      </div>
+      <div class="item-footer">
+        <div class="item-price">
+          <span class="item-price-display" id="price_${item.id}">KSh ${item.price}</span>
+          <input class="item-price-edit" id="pedit_${item.id}" type="number" value="${item.price}" onchange="updateItemPrice('${item.id}',this.value)">
+          <span style="font-size:0.8rem;color:var(--muted);font-family:'Nunito',sans-serif;"> KSh</span>
+        </div>
+        <button class="add-btn" onclick="event.stopPropagation();addToCart('${item.id}','${item.name}',${item.price})">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderComboSection(containerId, comboList) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = comboList.map(combo => {
+    if (combo.sides.length === 0) {
+      return `
+        <div class="combo-card">
+          <div class="combo-name">${combo.name}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="item-price">KSh ${combo.base} <span>KSh</span></div>
+            <button class="combo-add-btn" onclick="addToCart('${combo.id}','${combo.name}',${combo.base})">+ Add to Order</button>
+          </div>
+        </div>`;
+    }
+    const sidesHtml = combo.sides.map((s,i) => `
+      <div class="side-option" id="side_${combo.id}_${i}" onclick="selectSide('${combo.id}',${i},${s.price},'${s.name}')">
+        <span class="side-name">${s.name}</span>
+        <span class="side-price">KSh ${s.price}</span>
+      </div>
+    `).join('');
+    return `
+      <div class="combo-card" id="combo_${combo.id}">
+        <div class="combo-name">${combo.name}</div>
+        <div class="sides-label">Choose your side:</div>
+        <div class="sides-grid">${sidesHtml}</div>
+        <button class="combo-add-btn" id="combobtn_${combo.id}" disabled onclick="addCombo('${combo.id}','${combo.name}')">+ Add to Order</button>
+      </div>`;
+  }).join('');
+}
+
+const selectedSides = {};
+
+function selectSide(comboId, idx, price, sideName) {
+  // deselect previous
+  const prev = selectedSides[comboId];
+  if (prev !== undefined) {
+    const prevEl = document.getElementById(`side_${comboId}_${prev.idx}`);
+    if (prevEl) prevEl.classList.remove('selected');
+  }
+  selectedSides[comboId] = {idx, price, sideName};
+  document.getElementById(`side_${comboId}_${idx}`).classList.add('selected');
+  document.getElementById(`combobtn_${comboId}`).disabled = false;
+}
+
+function addCombo(comboId, comboName) {
+  const sel = selectedSides[comboId];
+  if (!sel) return;
+  addToCart(comboId + '_' + sel.idx, `${comboName}`, sel.price, `with ${sel.sideName}`);
+}
+
+function renderWeeklySpecials() {
+  const container = document.getElementById('weeklyGrid');
+  const sections = [
+    {label:'🕌 Friday Special', items: weeklySpecials.friday, badge:'red'},
+    {label:'🍌 Wednesday Special', items: weeklySpecials.wednesday, badge:''},
+    {label:'🏖️ Weekend Special', items: weeklySpecials.weekend, badge:'green'},
+  ];
+  container.innerHTML = sections.map(sec => `
+    <div style="margin-bottom:28px;">
+      <div style="font-family:'Bebas Neue',cursive;font-size:1.2rem;color:var(--gold);letter-spacing:2px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #333;">
+        ${sec.label}
+      </div>
+      <div class="items-grid">
+        ${sec.items.map(item=>`
+          <div class="item-card" onclick="if(!document.body.classList.contains('edit-mode'))addToCart('${item.id}','${item.name}',${item.price})">
+            <div class="item-name">${item.name}</div>
+            <div class="item-footer">
+              <div class="item-price">KSh ${item.price} <span>KSh</span></div>
+              <button class="add-btn" onclick="event.stopPropagation();addToCart('${item.id}','${item.name}',${item.price})">+</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── EDIT MODE ─────────────────────────────────────────────────────────────────
+function toggleEditMode() {
+  document.body.classList.toggle('edit-mode');
+  const btn = document.getElementById('editToggle');
+  btn.classList.toggle('active');
+  btn.textContent = document.body.classList.contains('edit-mode') ? '✅ Done Editing' : '✏️ Edit Menu';
+}
+
+function updateItemName(id, val) {
+  // update display name + buttons
+  const el = document.getElementById(`name_${id}`);
+  if (el) el.textContent = val;
+  // update data
+  for (const cat of Object.values(menuData)) {
+    const item = cat.find(i=>i.id===id);
+    if (item) { item.name = val; break; }
+  }
+}
+
+function updateItemPrice(id, val) {
+  const price = parseInt(val) || 0;
+  const el = document.getElementById(`price_${id}`);
+  if (el) el.textContent = `KSh ${price}`;
+  for (const cat of Object.values(menuData)) {
+    const item = cat.find(i=>i.id===id);
+    if (item) { item.price = price; break; }
+  }
+}
+
+// ── UI HELPERS ────────────────────────────────────────────────────────────────
+function scrollToSection(id, btn) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function openMobileCart() { openModal('cartModal'); }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+// close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if(e.target === el) el.classList.remove('open'); });
+});
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderSimpleGrid('beveragesGrid', menuData.beverages);
+renderSimpleGrid('juicesGrid', menuData.juices);
+renderSimpleGrid('coldGrid', menuData.cold);
+renderSimpleGrid('snacksGrid', menuData.snacks);
+renderSimpleGrid('lightGrid', menuData.light);
+renderSimpleGrid('otherGrid', menuData.other);
+renderSimpleGrid('vegGrid', menuData.veg);
+renderComboSection('seafoodGrid', combos.seafood);
+renderComboSection('chickenGrid', combos.chicken);
+renderComboSection('beefGrid', combos.beef);
+renderWeeklySpecials();
+updateCart();
+</script>
+</body>
+</html>
